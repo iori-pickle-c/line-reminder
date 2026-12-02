@@ -1,0 +1,52 @@
+name: LINE MTG Reminder
+
+on:
+  schedule:
+    - cron: '0 23 * * *'   # 8:00 JST（朝のリマインド）
+    - cron: '50 11 * * *'  # 20:50 JST（開始前リマインド）
+    - cron: '0 13 * * *'   # 22:00 JST（次回日程お知らせ）
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'morning / premtg / postmtg'
+        required: true
+
+jobs:
+  morning:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'morning' || github.event_name == 'schedule' && github.event.schedule == '0 23 * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python remind.py morning
+        env:
+          LINE_TOKEN: ${{ secrets.LINE_TOKEN }}
+
+  premtg:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'premtg' || github.event_name == 'schedule' && github.event.schedule == '50 11 * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python remind.py premtg
+        env:
+          LINE_TOKEN: ${{ secrets.LINE_TOKEN }}
+
+  postmtg:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'postmtg' || github.event_name == 'schedule' && github.event.schedule == '0 13 * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python remind.py postmtg
+        env:
+          LINE_TOKEN: ${{ secrets.LINE_TOKEN }}
