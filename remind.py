@@ -46,9 +46,9 @@ if not is_meeting_day(today):
 ZOOM_URL = "https://us06web.zoom.us/j/89839233684?pwd=fXOMpwRwNPO0wmmU18IXq11jBnC6Hj.1"
 
 if mode == "morning":
-    send(f"今日21:00から定例MTGです。\nよろしくお願いします！\n\n🔗 {ZOOM_URL}")
+    send(f"今日21:00から定例MTGです。\nよろしくお願いします！\n\nMTGリンク: {ZOOM_URL}")
 elif mode == "premtg":
-    send(f"この後21:00より定例MTGを開始します！\n\n🔗 {ZOOM_URL}")
+    send(f"この後21:00より定例MTGを開始します！\n\nMTGリンク: {ZOOM_URL}")
 elif mode == "postmtg":
     nxt = next_meeting(today)
-    send(f"お疲れ様でした！\n次回の定例は {format_date(nxt)} 21:00 です。\n\n🔗 {ZOOM_URL}")
+    send(f"お疲れ様でした！\n次回の定例は {format_date(nxt)} 21:00 です。")
