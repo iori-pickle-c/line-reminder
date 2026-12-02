@@ -51,4 +51,4 @@ elif mode == "premtg":
     send(f"この後21:00より定例MTGを開始します！\n\nMTGリンク: {ZOOM_URL}")
 elif mode == "postmtg":
     nxt = next_meeting(today)
-    send(f"お疲れ様でした！\n次回の定例は {format_date(nxt)} 21:00 です。")
+    send(f"お疲れ様でした！\n次回の定例は {format_date(nxt)} です。")
